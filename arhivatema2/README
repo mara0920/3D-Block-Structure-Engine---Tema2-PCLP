@@ -1,0 +1,77 @@
+    Task 1
+
+- daca coordonatele introduse nu exista returnam chunk-ul neschimbat, altfel introducem block-ul respectiv
+
+    Task 2
+
+- facem minimul perechiilor de coordonate
+- for urile incep de la coord. minime pana ajung la una dintre cealalta mai mare
+- apelam functia de la primul task pentru a realiza plasarea blockului
+
+    Task 3
+
+- pentru a realiza sfera calculam distanta dintre centru si toate punctele din chunk
+- daca distanta este cat raza, atunci umplem blockul
+
+    Task 4
+
+- am parcurs pe rand blockurile din chunk, daca un block avea materialul cautat (target_block) atunci foloseam functiia validation_block pentru toti vecinii
+- functia validation block verifica daca exista vecinul cautat si daca vecinul este de alt tip de material decat cel cautat, daca da atunci il inlocuieste cu valoarea 4, daca nu returneaza chunkul
+- ne ajutam de functia transform_chunk pentru a transforma valorile de 4 in invelisul de material dorit
+
+    Task 5
+
+- observam ca lucram doar la inaltimea "y"
+- ii atribuim blockului de coord x, y, z valoarea 4
+- ne ajutam de while pentru a ne opri cand nu au mai fost facute modificari
+- prin foruri parcurgem planul la inaltimea y block cu block
+- daca gasim un block de valoare 4 apelam functia ajutatoare transform_and_check_neighbour_block, pentru a vedea daca blocurile vecine de pe acelasi nivel au materialul blockului initial daca da le transformam in 4 si returnam 1 pentru a mai verifica daca mai avem asa cazuri, daca nu returneaza chunkul si valoarea 0, astfel se opreste whileul
+- transformam valorile de 4 in valoarea dorita si returnam chunkul
+
+    Task 6
+
+- acelasi principiu de la exercitiul anterior doar ca nu lucram pe un singur nivel, lucram pe toate
+- astefel o sa avem 3c foruri pentru parcurgere si o sa verificam si vecinii de sus si jos cu o functie asemanatoare folosita si anterior
+
+    Task 7
+
+- am alocat dinamic un nou chunk schimband width cu depth
+- am observat o formula/legatura intre chunk ul nou si cel vechi
+- am eliberat chunkul vechi
+
+    Task 8
+
+- am folosit iar un while si 3 foruri
+- daca blocul este diferir de unul dintre vecinii lui anteriori si este diferit de aer, atunci lucram cu el
+- o sa denumim obiect mai multe blocuri unite din acelasi material
+- transformam obiectul nostru principal in functie de material lui si il schimbam intr un obiect facut din material magic
+- vedem daca obiectul nostru principal are un obiect sub el, daca da transformam obiectul sau obiectele in obiecte facute din materialul magic respectiv
+- calculam lungimea maxima de cadere a grupului de obiecte
+- acesta poate sa cada daca sub el se afla un material magic sau aer
+- calculand aceste lungimi pentru fiecare bloc magic o sa alegem lungimea minima dintre acestea
+- o sa mutam toate blocurile magice cu lungimea respectiva in jos
+- apoi transformam blocurile magice in blocuri normale deoarece le am mutat
+- noua inaltime este data de parcurgerea chunkului pe invers cand intalnim primul block diferit de aer atunci am gasit noua inaltime
+- o sa dam free apoi la cateva nivele de sus la chunk tinand cont de noua inaltime
+
+    Task 9
+
+- alocam dinamic vectorul
+- parcurgem elementele chunkului in ordinea ceruta, cautam secventele de blockuri egale, care au lungimea mai mica decat 4095, deoarece vrem sa putem adauga o secventa pe rand in chunk nu mai multe pentru a nu ne complica
+- cand aceasta conditie nu mai este indeplinita avem urmatoarele cazuri:
+    1. lungimea este simpla (<32) si setam cei doi biti care desemneaza materialul si adaugam printr-o suma simpla lungimea secventei pentru a forma valoarea vectorului de pe pozitia indicata de index
+    2. lungimea necesita 2 elemente din vector: astefel primul element o sa aiba primi doi biti din stanga egali co codul materialului urmati de un 1 pe urmatorul bit si de un 0. apoi m am folosit de un algoritm pentru a afla bitul de pe pozitia i si a-l introduce la locul lor respectiv in cele doua elemente din vector. trecerea de la un element la altul se face prin cresterea indexului
+- indexul creste si el la finalul acestei structuri decizionale, primul block din secventa este si el actualizat, iar lungimea este initializata de la 1 (deoarece avem deja un element in secventa, primul block)
+- acest proces se mai repeta inca odata la final in caz ca nu am intrat pe a 2 a ramura la finalul forurilor si nu s a facut adaugarea in vector
+- indexul final reprezinta lungimea vectorului si returnam vectorul
+
+    Task 10
+
+- aceasta functie reprezinta procesul invers al taskului anterior
+- alocam dinamic chunkul
+- block retine materialul secventei curente
+- primul if are rolul de a ne spune daca ne incadram in al 2 lea sau primul pas de la taskul anterior, pentru a efectua operatiile corespunzatoare
+- aflam lungimea primei secvente si dupa parcurgem chunkul in ordinea ceruta (cea de la pasul anterior)
+- atata timp cat lungimea secventei este > 0 atribui valoarea din block unui block din chunk si scadem un 1 din lungimea secventei
+- cand ajungem la 0 reluam procesul facut si inainte de parcurgerea forurilor, doar ca de data aceasta atribui primul elemente din secventa corespunzatoare si scadem secventa cu 1
+- la final returnam chunkul
